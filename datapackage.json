@@ -154,7 +154,8 @@
             "text": "label",
             "fontSize": 11,
             "textAnchor": "start",
-            "dy": 18
+            "dy": 18,
+            "dx": 8
           }
         ]
       }
