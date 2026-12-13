@@ -1,0 +1,163 @@
+{
+  "name": "us-air-pollutant-emissions",
+  "title": "US air pollutant emissions by source since 1970",
+  "description": "US sulfur dioxide emissions have fallen 95% since 1970 and nitrogen oxides 71%, but wildfires now swing the national total for fine particles: in 2022 they emitted 2.8 million tons, 38% of the US total and three times as much as power plants, factories, vehicles and engines combined. National emissions of seven air pollutants by source, 1970–2025, from the US Environmental Protection Agency.",
+  "licenses": [
+    {
+      "name": "US-PD",
+      "title": "Public domain: work of the US federal government (Environmental Protection Agency). Credit: US EPA, Air Pollutant Emissions Trends Data.",
+      "path": "https://edg.epa.gov/EPA_Data_License.html"
+    }
+  ],
+  "sources": [
+    {
+      "title": "US EPA, Air Pollutant Emissions Trends Data: national Tier 1 criteria air pollutant emissions, 1970–2025 (national_tier1_caps_04sep2026.xlsx)",
+      "path": "https://www.epa.gov/system/files/other-files/2026-09/national_tier1_caps_04sep2026.xlsx"
+    },
+    {
+      "title": "US EPA, Air Pollutant Emissions Trends Data (page and methods)",
+      "path": "https://www.epa.gov/air-emissions-inventories/air-pollutant-emissions-trends-data"
+    }
+  ],
+  "status": "structured",
+  "upkeep": {
+    "mode": "frozen",
+    "snapshot": "2026-12-13"
+  },
+  "resources": [
+    {
+      "path": "data/national-emissions.csv",
+      "name": "national-emissions",
+      "title": "US national emissions by pollutant, source category and year",
+      "mediatype": "text/csv",
+      "format": "csv",
+      "encoding": "utf-8",
+      "schema": {
+        "fields": [
+          {
+            "name": "pollutant",
+            "type": "string",
+            "description": "Carbon monoxide, Nitrogen oxides, Sulfur dioxide, Volatile organic compounds, PM10 (direct), PM2.5 (direct) or Ammonia. Direct PM excludes particles formed later in the air from other pollutants."
+          },
+          {
+            "name": "source",
+            "type": "string",
+            "description": "EPA Tier 1 source category (e.g. Highway vehicles, Fuel combustion: electric utilities, Miscellaneous), or Total, Wildfires (part of Miscellaneous) and Total excluding wildfires."
+          },
+          {
+            "name": "year",
+            "type": "year",
+            "description": "Calendar year."
+          },
+          {
+            "name": "emissions",
+            "type": "number",
+            "unit": "thousand short tons",
+            "description": "Emissions in thousands of short tons (1 short ton = 2,000 lb), as EPA publishes them, rounded to one decimal place."
+          }
+        ],
+        "primaryKey": [
+          "pollutant",
+          "source",
+          "year"
+        ]
+      }
+    }
+  ],
+  "views": [
+    {
+      "name": "pm25-wildfires",
+      "title": "In 2022 US wildfires emitted 2.8 million tons of fine particles, 38% of the national total",
+      "description": "Direct emissions of PM2.5, thousand short tons a year, US: from wildfires and from all other sources. Wildfires are broken out from 2002.",
+      "resources": [
+        "national-emissions"
+      ],
+      "specType": "plot",
+      "spec": {
+        "height": 380,
+        "marginLeft": 60,
+        "x": {
+          "tickFormat": "d",
+          "label": null
+        },
+        "y": {
+          "grid": true,
+          "domain": [
+            0,
+            7000
+          ],
+          "tickFormat": ",d",
+          "label": "PM2.5 emissions (thousand short tons)"
+        },
+        "marks": [
+          {
+            "type": "line",
+            "x": "year",
+            "y": "emissions",
+            "filter": [
+              {
+                "field": "pollutant",
+                "eq": "PM2.5 (direct)"
+              },
+              {
+                "field": "source",
+                "eq": "Wildfires"
+              }
+            ],
+            "stroke": "#111827",
+            "sort": "year"
+          },
+          {
+            "type": "line",
+            "x": "year",
+            "y": "emissions",
+            "filter": [
+              {
+                "field": "pollutant",
+                "eq": "PM2.5 (direct)"
+              },
+              {
+                "field": "source",
+                "eq": "Total excluding wildfires"
+              }
+            ],
+            "stroke": "#8b929d",
+            "sort": "year"
+          },
+          {
+            "type": "text",
+            "staticData": [
+              {
+                "year": 2022,
+                "emissions": 2836.3,
+                "label": "Wildfires 2022: 2,836"
+              }
+            ],
+            "x": "year",
+            "y": "emissions",
+            "text": "label",
+            "fontSize": 11,
+            "textAnchor": "end",
+            "dy": -10
+          },
+          {
+            "type": "text",
+            "staticData": [
+              {
+                "year": 2002,
+                "emissions": 4443.0,
+                "label": "All other sources"
+              }
+            ],
+            "x": "year",
+            "y": "emissions",
+            "text": "label",
+            "fontSize": 11,
+            "textAnchor": "start",
+            "dy": -10
+          }
+        ]
+      }
+    }
+  ]
+}
