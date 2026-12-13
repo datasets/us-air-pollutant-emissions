@@ -42,7 +42,7 @@
           {
             "name": "source",
             "type": "string",
-            "description": "EPA Tier 1 source category (e.g. Highway vehicles, Fuel combustion: electric utilities, Miscellaneous), or Total, Wildfires (part of Miscellaneous) and Total excluding wildfires."
+            "description": "EPA Tier 1 source category (e.g. Highway vehicles, Fuel combustion: electric utilities, Miscellaneous), or Total, Wildfires (part of Miscellaneous) and Total excluding wildfires. For nitrogen oxides and sulfur dioxide before 1990 EPA gives no wildfire estimate; Total excluding wildfires for those years should not be used to infer one."
           },
           {
             "name": "year",
