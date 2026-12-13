@@ -130,7 +130,7 @@
               {
                 "year": 2022,
                 "emissions": 2836.3,
-                "label": "Wildfires 2022: 2,836"
+                "label": "Wildfires 2022: 2.8 million tons"
               }
             ],
             "x": "year",
@@ -154,7 +154,7 @@
             "text": "label",
             "fontSize": 11,
             "textAnchor": "start",
-            "dy": -10
+            "dy": 18
           }
         ]
       }
